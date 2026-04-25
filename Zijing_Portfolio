@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zijing Huang | Business & Data Operations Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --purple-main: #4B2A85;
+            --purple-light: #7E57C2;
+            --yellow-main: #FFD700;
+            --yellow-dark: #FBC02D;
+        }
+        body {
+            font-family: "Times New Roman", serif;
+            scroll-behavior: smooth;
+        }
+        
+        /* 指定中文字體為標楷體 */
+        .lang-zh {
+            font-family: "BiauKai", "DFKai-SB", "Kaiti TC", "KaiTi", serif;
+        }
+        
+        .name-mingti {
+            font-family: "Times New Roman", "BiauKai", "DFKai-SB", serif;
+        }
+
+        .bg-purple-gradient {
+            background: linear-gradient(135deg, var(--purple-main) 0%, #2D1B50 100%);
+        }
+        
+        .project-card {
+            border-left: 4px solid var(--purple-main);
+            transition: all 0.3s ease;
+        }
+        .project-card:hover {
+            border-left-color: var(--yellow-main);
+            transform: translateX(5px);
+            background-color: #fdfdfd;
+        }
+
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--yellow-main);
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Profile image styling */
+        .profile-container {
+            width: 280px;
+            height: 350px;
+            border: 4px solid var(--yellow-main);
+            border-radius: 1rem;
+            overflow: hidden;
+            transform: rotate(3deg);
+            transition: transform 0.3s ease;
+            background: white;
+            position: relative;
+        }
+        .profile-container:hover {
+            transform: rotate(0deg);
+        }
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f0f0f0;
+            color: #ccc;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md shadow-sm">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="font-bold text-xl text-purple-900 tracking-tighter">
+                ZJ<span class="text-yellow-500">.HUANG</span>
+            </div>
+            <div class="flex items-center space-x-6">
+                <div class="hidden md:flex space-x-8 font-medium items-center">
+                    <a href="#home" class="nav-link">
+                        <span class="lang-en">Home</span>
+                        <span class="lang-zh hidden">首頁</span>
+                    </a>
+                    <a href="#about" class="nav-link">
+                        <span class="lang-en">About</span>
+                        <span class="lang-zh hidden">關於我</span>
+                    </a>
+                    <a href="#portfolio" class="nav-link">
+                        <span class="lang-en">Projects</span>
+                        <span class="lang-zh hidden">專案作品</span>
+                    </a>
+                    <a href="#contact" class="bg-purple-800 text-white px-4 py-2 rounded-full text-sm hover:bg-yellow-500 hover:text-purple-900 transition-colors">
+                        <span class="lang-en">Contact Me</span>
+                        <span class="lang-zh hidden">聯絡我</span>
+                    </a>
+                </div>
+                <button id="langToggle" class="bg-[#0b5cff] text-white px-3 py-1.5 rounded flex items-center text-sm font-sans hover:bg-blue-800 transition-colors shadow-sm">
+                    <i data-lucide="globe" class="mr-1" size="16"></i>
+                    <span>正體中文 (zh_tw)</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="pt-32 pb-20 bg-purple-gradient text-white overflow-hidden relative">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-yellow-400/10 rounded-full -mr-32 -mt-32 blur-3xl"></div>
+        <div class="max-w-6xl mx-auto px-6 relative">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="md:w-2/3">
+                    <h2 class="text-yellow-main font-bold tracking-widest mb-4 uppercase text-sm md:text-base">
+                        <span class="lang-en">Business & Data Operations Portfolio</span>
+                        <span class="lang-zh hidden tracking-normal">商業與數據營運作品集</span>
+                    </h2>
+                    <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                        <span class="lang-en">Bridging Data Analysis & <br><span class="text-yellow-100">Business Strategy</span></span>
+                        <span class="lang-zh hidden">結合數據分析與<br><span class="text-yellow-100">商業策略</span></span>
+                    </h1>
+                    <p class="text-lg text-slate-300 mb-8 max-w-xl">
+                        <span class="lang-en">
+                            Hello, I am <span class="text-white font-semibold name-mingti text-2xl">Zijing Huang</span>. <br>
+                            A Business Administration student at <span class="text-white">NCCU</span>, specializing in the intersection of operations, AI, and data analytics.
+                        </span>
+                        <span class="lang-zh hidden">
+                            你好，我是 <span class="text-white font-semibold name-mingti text-2xl">黃紫菁</span>。<br>
+                            目前就讀國立政治大學企業管理學系，專注於營運管理、人工智慧與數據分析的跨領域應用。
+                        </span>
+                    </p>
+                    <div class="flex flex-wrap gap-4 items-center">
+                        <a href="#portfolio" class="bg-yellow-400 text-purple-900 px-8 py-3 rounded-lg font-bold hover:bg-white transition-all text-center">
+                            <span class="lang-en">Explore Projects</span>
+                            <span class="lang-zh hidden">探索專案</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/zijing-huang-824073325/" target="_blank" class="border border-white/30 bg-white/10 text-white px-8 py-3 rounded-lg font-bold hover:bg-white hover:text-purple-900 transition-all flex items-center font-sans">
+                            <i data-lucide="linkedin" class="mr-2" size="20"></i> LinkedIn
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/3 mt-12 md:mt-0 flex justify-center">
+                    <div class="profile-container shadow-2xl">
+                        <img src="https://lh3.googleusercontent.com/u/0/d/14kuIt58a4Sw2vsv7SV0tzPC7iptMTD4c" alt="Zijing Huang" class="profile-image" onerror="this.src='image_160694.jpg'; this.onerror=null;">
+                        <div class="image-placeholder" style="display:none;">
+                            <i data-lucide="user" size="48"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="bg-white p-8 md:p-12 rounded-3xl shadow-xl -mt-20 relative z-10">
+                <div class="flex flex-col md:flex-row gap-10">
+                    <div class="md:w-full">
+                        <h3 class="text-2xl font-bold text-purple-900 mb-4 flex items-baseline">
+                            <i data-lucide="graduation-cap" class="mr-2 text-yellow-500 self-center"></i> 
+                            <span class="lang-en">Academic Background</span>
+                            <span class="lang-zh hidden">學歷背景</span>
+                        </h3>
+                        <p class="text-lg leading-relaxed text-slate-600 mb-6">
+                            <span class="lang-en">
+                                I am a third-year student at <span class="font-bold">National Chengchi University (NCCU)</span>. To build a solid foundation in technical and analytical fields, I am currently pursuing three high-impact interdisciplinary programs:
+                            </span>
+                            <span class="lang-zh hidden">
+                                目前就讀<span class="font-bold">國立政治大學</span>三年級。為了建立在技術與分析領域的扎實基礎，我目前正在修習三個具高影響力的跨領域學分學程：
+                            </span>
+                        </p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                            <div class="bg-purple-50 p-4 rounded-xl border-t-2 border-purple-800 text-center flex flex-col justify-center">
+                                <span class="lang-en block text-purple-900 font-bold">Operations & SCM</span>
+                                <span class="lang-zh hidden block text-purple-900 font-bold text-lg mb-1">營運與供應鏈管理</span>
+                                <span class="text-xs text-purple-500 font-semibold uppercase italic mt-1">NCCU Program</span>
+                            </div>
+                            <div class="bg-purple-50 p-4 rounded-xl border-t-2 border-purple-800 text-center flex flex-col justify-center">
+                                <span class="lang-en block text-purple-900 font-bold">AI Applications</span>
+                                <span class="lang-zh hidden block text-purple-900 font-bold text-lg mb-1">人工智慧應用</span>
+                                <span class="text-xs text-purple-500 font-semibold uppercase italic mt-1">NCCU Program</span>
+                            </div>
+                            <div class="bg-purple-50 p-4 rounded-xl border-t-2 border-purple-800 text-center flex flex-col justify-center">
+                                <span class="lang-en block text-purple-900 font-bold">FinTech</span>
+                                <span class="lang-zh hidden block text-purple-900 font-bold text-lg mb-1">金融科技</span>
+                                <span class="text-xs text-purple-500 font-semibold uppercase italic mt-1">NCCU Program</span>
+                            </div>
+                        </div>
+
+                        <p class="text-lg leading-relaxed text-slate-600">
+                            <span class="lang-en">
+                                My coursework focuses on <span class="font-semibold italic">data analytics, strategic decision-making, and financial applications</span>. I also completed an <span class="font-semibold">Exchange Program at Montpellier Business School (France)</span> in Fall 2025.
+                            </span>
+                            <span class="lang-zh hidden">
+                                我的課程重心放在<span class="font-semibold">數據分析、策略決策與金融應用</span>。此外，我於 2025 年秋季前往<span class="font-semibold">法國蒙佩利爾商學院 (MBS)</span> 進行交換計畫。
+                            </span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="py-20 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-purple-900 mb-2">
+                    <span class="lang-en">Case Studies & Projects</span>
+                    <span class="lang-zh hidden">專案作品與個案分析</span>
+                </h2>
+                <div class="w-20 h-1 bg-yellow-400 mx-auto mt-4"></div>
+                <p class="mt-4 text-slate-500 italic text-sm">
+                    <span class="lang-en">Below are my selected works. Click "View Analysis" for more details.</span>
+                    <span class="lang-zh hidden">以下為我的精選作品，點擊按鈕可查看詳細內容。</span>
+                </p>
+            </div>
+
+            <div class="grid gap-8">
+                
+                <div class="project-card bg-white p-8 rounded-xl shadow-sm">
+                    <div class="flex flex-col md:flex-row justify-between gap-6">
+                        <div class="md:w-3/4">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-xs font-bold uppercase">
+                                    <span class="lang-en">Operations</span>
+                                    <span class="lang-zh hidden tracking-widest">營運管理</span>
+                                </span>
+                                <span class="text-slate-400 text-sm font-sans">Project 01</span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-4 text-purple-900">
+                                <span class="lang-en">Supply Chain Analysis: Speed vs. Sustainability</span>
+                                <span class="lang-zh hidden">供應鏈分析：速度與永續性的抉擇</span>
+                            </h3>
+                            <p class="text-slate-600 mb-2">
+                                <span class="lang-en">Conducted a comparative analysis of centralized and decentralized supply chain models using <b>SHEIN</b> and <b>Vinted</b> as case studies.</span>
+                                <span class="lang-zh hidden">以 <b>SHEIN</b> 和 <b>Vinted</b> 為個案，針對集中式與分散式供應鏈模型進行比較分析。</span>
+                            </p>
+                        </div>
+                        <div class="md:w-1/4 flex items-center justify-center">
+                            <a href="https://drive.google.com/file/d/1PCIVXqlMtpshxq65zniMaUiL58zaV4pc/view?usp=sharing" target="_blank" class="w-full bg-purple-900 text-white py-3 rounded-lg font-bold hover:bg-yellow-500 hover:text-purple-900 transition-all flex items-center justify-center">
+                                <i data-lucide="external-link" class="mr-2" size="18"></i> 
+                                <span class="lang-en">View Analysis</span>
+                                <span class="lang-zh hidden">查看分析</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card bg-white p-8 rounded-xl shadow-sm">
+                    <div class="flex flex-col md:flex-row justify-between gap-6">
+                        <div class="md:w-3/4">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-bold uppercase">
+                                    <span class="lang-en">Machine Learning</span>
+                                    <span class="lang-zh hidden tracking-widest">機器學習</span>
+                                </span>
+                                <span class="text-slate-400 text-sm font-sans">Project 02</span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-4 text-purple-900">
+                                <span class="lang-en">Data-Driven Forecasting in Machine Learning</span>
+                                <span class="lang-zh hidden">機器學習中的數據驅動預測</span>
+                            </h3>
+                            <p class="text-slate-600 mb-2">
+                                <span class="lang-en">Developed a classification model to predict extreme events (market crashes) in financial data using Lasso/Ridge regression.</span>
+                                <span class="lang-zh hidden">運用 Lasso 與 Ridge 迴歸，開發分類模型以預測金融數據中的極端事件（如市場崩盤）。</span>
+                            </p>
+                        </div>
+                        <div class="md:w-1/4 flex items-center justify-center">
+                            <a href="https://drive.google.com/file/d/1FUSLp0H4Tf1Cc0LFCWL0iME3bs_RphwS/view?usp=drive_link" target="_blank" class="w-full bg-purple-900 text-white py-3 rounded-lg font-bold hover:bg-yellow-500 hover:text-purple-900 transition-all flex items-center justify-center">
+                                <i data-lucide="external-link" class="mr-2" size="18"></i> 
+                                <span class="lang-en">View Model</span>
+                                <span class="lang-zh hidden">查看模型</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card bg-white p-8 rounded-xl shadow-sm">
+                    <div class="flex flex-col md:flex-row justify-between gap-6">
+                        <div class="md:w-3/4">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold uppercase">
+                                    <span class="lang-en">R Programming</span>
+                                    <span class="lang-zh hidden tracking-widest">R 語言</span>
+                                </span>
+                                <span class="text-slate-400 text-sm font-sans">Project 03</span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-4 text-purple-900">
+                                <span class="lang-en">Data Analysis Using R (Superstore)</span>
+                                <span class="lang-zh hidden">運用 R 語言進行數據分析 (Superstore)</span>
+                            </h3>
+                            <p class="text-slate-600 mb-2">
+                                <span class="lang-en">Performed EDA using R to identify patterns and key drivers affecting retail performance and profitability.</span>
+                                <span class="lang-zh hidden">使用 R 語言進行探索性資料分析 (EDA)，找出影響零售業績與獲利能力的關鍵模式與驅動因素。</span>
+                            </p>
+                        </div>
+                        <div class="md:w-1/4 flex items-center justify-center">
+                            <a href="https://drive.google.com/file/d/1X22BbiZZsMiRKlrxUcVDlAJMo9VVJFff/view?usp=drive_link" target="_blank" class="w-full bg-purple-900 text-white py-3 rounded-lg font-bold hover:bg-yellow-500 hover:text-purple-900 transition-all flex items-center justify-center">
+                                <i data-lucide="external-link" class="mr-2" size="18"></i> 
+                                <span class="lang-en">View Findings</span>
+                                <span class="lang-zh hidden">查看發現</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card bg-white p-8 rounded-xl shadow-sm">
+                    <div class="flex flex-col md:flex-row justify-between gap-6">
+                        <div class="md:w-3/4">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-xs font-bold uppercase">
+                                    <span class="lang-en">Market Strategy</span>
+                                    <span class="lang-zh hidden tracking-widest">市場策略</span>
+                                </span>
+                                <span class="text-slate-400 text-sm font-sans">Project 04</span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-4 text-purple-900">
+                                <span class="lang-en">Luxury Industry Landscape Analysis</span>
+                                <span class="lang-zh hidden">精品產業市場格局分析</span>
+                            </h3>
+                            <p class="text-slate-600 mb-2">
+                                <span class="lang-en">In-depth analysis of the luxury goods industry, focusing on business models, competitive dynamics, and value creation.</span>
+                                <span class="lang-zh hidden">深入分析精品產業，聚焦於商業模式、競爭動態以及價值創造策略。</span>
+                            </p>
+                        </div>
+                        <div class="md:w-1/4 flex items-center justify-center">
+                            <a href="https://drive.google.com/file/d/1ABXtl4aL2_VJkNwNMUumNBF87QR-rlfH/view?usp=drive_link" target="_blank" class="w-full bg-purple-900 text-white py-3 rounded-lg font-bold hover:bg-yellow-500 hover:text-purple-900 transition-all flex items-center justify-center">
+                                <i data-lucide="external-link" class="mr-2" size="18"></i> 
+                                <span class="lang-en">View Strategy</span>
+                                <span class="lang-zh hidden">查看策略</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card bg-white p-8 rounded-xl shadow-sm">
+                    <div class="flex flex-col md:flex-row justify-between gap-6">
+                        <div class="md:w-3/4">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="bg-rose-100 text-rose-800 px-3 py-1 rounded-full text-xs font-bold uppercase">
+                                    <span class="lang-en">AI Innovation</span>
+                                    <span class="lang-zh hidden tracking-widest">AI 創新</span>
+                                </span>
+                                <span class="text-slate-400 text-sm font-sans">Project 05</span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-4 text-purple-900">
+                                <span class="lang-en">AI-Powered Food Recommendation System</span>
+                                <span class="lang-zh hidden">AI 智能美食推薦系統</span>
+                            </h3>
+                            <p class="text-slate-600 mb-2">
+                                <span class="lang-en">Developed a personalized food recommendation system to enhance user decision-making using AI matching.</span>
+                                <span class="lang-zh hidden">開發個人化美食推薦系統，透過 AI 演算法配對，優化使用者的決策體驗。</span>
+                            </p>
+                        </div>
+                        <div class="md:w-1/4 flex items-center justify-center">
+                            <a href="https://drive.google.com/file/d/1jyl9sQ-fGTIdxbLXXr4yvPsaFqbj7-ip/view?usp=sharing" target="_blank" class="w-full bg-purple-900 text-white py-3 rounded-lg font-bold hover:bg-yellow-500 hover:text-purple-900 transition-all flex items-center justify-center">
+                                <i data-lucide="external-link" class="mr-2" size="18"></i> 
+                                <span class="lang-en">View AI Solution</span>
+                                <span class="lang-zh hidden">查看方案</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-white py-12 border-t">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-6 md:mb-0">
+                <div class="font-bold text-2xl text-purple-900 mb-2 name-mingti">
+                    <span class="lang-en">Zijing Huang</span>
+                    <span class="lang-zh hidden">黃紫菁</span>
+                </div>
+                <p class="text-slate-500 italic">
+                    <span class="lang-en">National Chengchi University | Business Administration</span>
+                    <span class="lang-zh hidden font-normal">國立政治大學 | 企業管理學系</span>
+                </p>
+            </div>
+            <div class="flex flex-col items-center md:items-end space-y-2">
+                <div class="flex items-center space-x-2 text-purple-800 font-medium font-sans">
+                    <i data-lucide="phone" size="16"></i>
+                    <span>(+886) 0902027620</span>
+                </div>
+                <div class="flex items-center space-x-2 text-purple-800 font-medium font-sans">
+                    <i data-lucide="mail" size="16"></i>
+                    <span>jessicahuanghaha@gmail.com</span>
+                </div>
+                <div class="flex items-center space-x-2 text-purple-800 font-medium pt-2 font-sans">
+                    <i data-lucide="linkedin" size="16"></i>
+                    <a href="https://www.linkedin.com/in/zijing-huang-824073325/" target="_blank" class="hover:underline">LinkedIn Profile</a>
+                </div>
+            </div>
+        </div>
+        <div class="mt-8 text-center text-slate-400 text-sm font-sans">
+            © 2026 Zijing Huang. Portfolio Design.
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Language Toggle Logic
+        const langToggle = document.getElementById('langToggle');
+        const langEnElements = document.querySelectorAll('.lang-en');
+        const langZhElements = document.querySelectorAll('.lang-zh');
+        let currentLang = 'en';
+
+        langToggle.addEventListener('click', () => {
+            if (currentLang === 'en') {
+                // Switch to Chinese
+                langEnElements.forEach(el => el.classList.add('hidden'));
+                langZhElements.forEach(el => el.classList.remove('hidden'));
+                langToggle.innerHTML = '<i data-lucide="globe" class="mr-1" size="16"></i><span>English (en_us)</span>';
+                currentLang = 'zh';
+            } else {
+                // Switch to English
+                langEnElements.forEach(el => el.classList.remove('hidden'));
+                langZhElements.forEach(el => el.classList.add('hidden'));
+                langToggle.innerHTML = '<i data-lucide="globe" class="mr-1" size="16"></i><span>正體中文 (zh_tw)</span>';
+                currentLang = 'en';
+            }
+            // Re-initialize icons since button content was replaced
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
